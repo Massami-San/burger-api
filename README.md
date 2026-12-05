@@ -2,6 +2,8 @@
 
 API REST de uma hamburgueria, feita com Node.js, Express e Sequelize (PostgreSQL).
 
+O front-end (telas de login e cadastro em React) está em [burger-web](https://github.com/Massami-San/burger-web).
+
 > 🚧 **Projeto em desenvolvimento.** Algumas rotas ainda não estão completas.
 
 ## Tecnologias
@@ -43,7 +45,7 @@ O servidor roda em `http://localhost:3001`.
 
 | Método | Rota        | Descrição                      | Status                         |
 | ------ | ----------- | ------------------------------ | ------------------------------ |
-| POST   | `/users`    | Cadastra um usuário            | ✅ Pronta                      |
+| POST   | `/users`    | Cadastra um usuário (nunca admin) | ✅ Pronta                      |
 | POST   | `/session`  | Faz login com email e senha    | ✅ Pronta                      |
 | POST   | `/products` | Cadastra um produto            | 🚧 Só valida, ainda não salva  |
 
@@ -53,8 +55,7 @@ O servidor roda em `http://localhost:3001`.
 {
   "name": "Gabriel",
   "email": "gabriel@email.com",
-  "password": "123456",
-  "admin": false
+  "password": "123456"
 }
 ```
 

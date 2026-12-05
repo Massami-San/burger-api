@@ -10,14 +10,13 @@ class UserController {
 				name: Yup.string().required(),
 				email: Yup.string().email().required(),
 				password: Yup.string().required(),
-				admin: Yup.boolean().required(),
 			})
 			.required();
 
 		try {
 			await schema.validate(req.body, { abortEarly: false, strict: true });
 
-			const { name, email, password, admin } = req.body;
+			const { name, email, password } = req.body;
 
 			const userExists = await User.findOne({ where: { email } });
 			if (userExists) {
@@ -30,7 +29,7 @@ class UserController {
 				name,
 				email,
 				passwordHash,
-				admin,
+				admin: false, // nunca aceitar admin vindo de quem se cadastra
 				id: v4(),
 			});
 
